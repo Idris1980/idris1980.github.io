@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f3f5f7">
+  <title>whyaccess – Idris Altun</title>
+  <meta name="description" content="Explains why a person can open a file in Microsoft 365, and what closes the path.">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../typsnitt/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="alternate" hreflang="sv" href="../../../projekt/whyaccess/">
+  <script src="../../../sida.js" defer></script>
+</head>
+<body>
+<div class="sida">
+
+  <header class="topp">
+    <a class="namn" href="../../">Idris Altun</a>
+    <nav>
+      <a href="../../#whyaccess">All projects</a>
+      <a href="../../#contact">Contact</a>
+      <a href="../../../projekt/whyaccess/" lang="sv">Svenska</a>
+    </nav>
+  </header>
+
+  <main class="projektsida s7">
+    <article class="projekt-kort">
+      <div class="skiva-topp"><a class="tillbaka streck" href="../../#whyaccess">← All projects</a><span class="status">Open source</span></div>
+      <p class="nummer">07 / 07</p>
+      <h1>whyaccess</h1>
+      <p class="rubrik-text">Explains why a person can open a file in Microsoft 365, and what closes the path.</p>
+      <p class="vagar"><a class="streck" href="https://github.com/Idris1980/whyaccess">Code</a></p>
+    </article>
+
+    <section class="projekt-del projekt-varfor">
+      <div class="projekt-bild">
+        <svg class="flode" viewBox="0 0 420 200" role="img" aria-label="Erik is in the group Warehouse, which is in the group All staff, which can read the file. whyaccess shows where the path can be closed.">
+              <text class="liten" x="210" y="40">Why can Erik open the file?</text>
+              <path class="linje flod" d="M84 100 H104"/>
+              <path class="linje flod" d="M188 100 H208"/>
+              <path class="linje flod" d="M320 100 H340"/>
+              <path class="kryss" d="M192 140 l12 12 M204 140 l-12 12"/>
+              <path class="linje stoppad" d="M198 104 V136"/>
+              <text class="liten" x="198" y="178">Close the path here</text>
+              <g class="n d1"><rect x="4" y="80" width="80" height="40" rx="8"/><text x="44" y="100">Erik</text></g>
+              <g class="n d2"><rect x="104" y="80" width="84" height="40" rx="8"/><text x="146" y="100">Warehouse</text></g>
+              <g class="n d3"><rect x="208" y="80" width="112" height="40" rx="8"/><text x="264" y="100">All staff</text></g>
+              <g class="n huvud d4"><rect x="340" y="74" width="76" height="52" rx="10"/><text x="378" y="100">File</text></g>
+            </svg>
+      </div>
+      <div>
+        <h2 class="etikett">Why</h2>
+        <p>The question "why can Erik open this file?" can take hours to answer. He may be in a group that is in another group, which is in a SharePoint group. There may be an old sharing link, or a folder that has broken inheritance. The usual reports show long lists, but not the path.</p>
+        <p>whyaccess shows the whole path from the person to the file in plain language, who added each part and when, and which change closes the path. The tool itself speaks Swedish.</p>
+      </div>
+    </section>
+
+    <section class="projekt-del">
+      <h2 class="etikett">Pictures</h2>
+      <div class="bilder">
+        <figure><img src="../../../bilder/whyaccess-forklaring.webp" width="1360" height="1080" alt="Erik Lund can open Budget.docx through the groups Lager and Alla anställda and a SharePoint group. Under each group it says who added him and when, and at the bottom what closes the path." loading="lazy" decoding="async"><figcaption>Why can Erik open Budget.docx? The path goes through two groups and a SharePoint group. The audit logs show who added him and when, even when it was the sync from on-premises AD. At the bottom: what closes the path, and how many people each change affects.</figcaption></figure>
+        <figure><img src="../../../bilder/whyaccess-vem.webp" width="1360" height="860" alt="All six people who can open Budget.docx, with their permission and shortest path." loading="lazy" decoding="async"><figcaption>Everyone who can open the file, with their permission and shortest path. At the top: what differs from the library the file would otherwise inherit from, and who shared it.</figcaption></figure>
+        <figure><img src="../../../bilder/whyaccess-mapp.webp" width="1360" height="640" alt="The folder Löner has broken inheritance. Two SharePoint groups have been removed compared with the library." loading="lazy" decoding="async"><figcaption>When inheritance is broken, whyaccess shows exactly what was removed or added compared with the place the folder would otherwise inherit from.</figcaption></figure>
+        <figure><img src="../../../bilder/whyaccess-azure.webp" width="1360" height="1000" alt="Sara Nyström can open a key vault in Azure through a role on a management group, and can activate the Owner role in PIM." loading="lazy" decoding="async"><figcaption>The same in Azure: a role on a management group applies to everything below it, and a role that can be activated in PIM shows as a conditional path. This picture uses made-up test data.</figcaption></figure>
+      </div>
+      <p>All pictures except the last come from a real test environment with on-premises AD, Entra and SharePoint. The tenant name, the domain and my account are masked.</p>
+    </section>
+
+    <section class="projekt-del">
+      <h2 class="etikett">How it works</h2>
+      <ol class="punkter">
+        <li><strong>Paste a link.</strong> Start the program, sign in and paste the link to the file, folder or site. Only that site is read, so the answer comes in seconds.</li>
+        <li><strong>The whole path.</strong> Nested groups, Microsoft 365 groups, SharePoint groups, sharing links and folders with broken inheritance.</li>
+        <li><strong>Who and when.</strong> The audit logs in Entra and Purview show who added someone to a group or shared a file, and when.</li>
+        <li><strong>What closes the path.</strong> Every change that closes a path, how many people it affects, and whether it has to be made in on-premises AD rather than in the cloud.</li>
+        <li><strong>Azure.</strong> Roles on management groups, subscriptions, resource groups and resources, and roles that can be activated in PIM.</li>
+        <li><strong>Read only.</strong> The program signs in as the person running it, asks only for read permissions and runs on their own computer. Nothing is sent anywhere.</li>
+      </ol>
+    </section>
+
+    <section class="projekt-del">
+      <h2 class="etikett">Built with</h2>
+      <ul class="chips">
+        <li>Go</li>
+        <li>Microsoft Graph</li>
+        <li>SharePoint</li>
+        <li>Entra ID</li>
+        <li>Purview</li>
+        <li>Azure RBAC and PIM</li>
+        <li>GitHub Actions</li>
+      </ul>
+    </section>
+
+    <nav class="nasta s1" aria-label="Next project">
+      <a href="../lookfirst/"><span>Next project</span><strong>LookFirst →</strong></a>
+    </nav>
+  </main>
+
+  <footer class="sidfot">
+    <span>Idris Altun</span>
+    <span>idrisaltun.com</span>
+  </footer>
+</div>
+</body>
+</html>

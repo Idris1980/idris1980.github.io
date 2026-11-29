@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f3f5f7">
+  <title>whyaccess – Idris Altun</title>
+  <meta name="description" content="Förklarar varför en person kommer åt en fil i Microsoft 365, och vad som stänger vägen.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../typsnitt/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="alternate" hreflang="en" href="../../en/projects/whyaccess/">
+  <script src="../../sida.js" defer></script>
+</head>
+<body>
+<div class="sida">
+
+  <header class="topp">
+    <a class="namn" href="../../">Idris Altun</a>
+    <nav>
+      <a href="../../#whyaccess">Alla projekt</a>
+      <a href="../../#kontakt">Kontakt</a>
+      <a href="../../en/projects/whyaccess/" lang="en">English</a>
+    </nav>
+  </header>
+
+  <main class="projektsida s7">
+    <article class="projekt-kort">
+      <div class="skiva-topp"><a class="tillbaka streck" href="../../#whyaccess">← Alla projekt</a><span class="status">Öppen kod</span></div>
+      <p class="nummer">07 / 07</p>
+      <h1>whyaccess</h1>
+      <p class="rubrik-text">Förklarar varför en person kommer åt en fil i Microsoft 365, och vad som stänger vägen.</p>
+      <p class="vagar"><a class="streck" href="https://github.com/Idris1980/whyaccess">Koden</a></p>
+    </article>
+
+    <section class="projekt-del projekt-varfor">
+      <div class="projekt-bild">
+        <svg class="flode" viewBox="0 0 420 200" role="img" aria-label="Erik är med i gruppen Lager, som är med i gruppen Alla anställda, som har läsrätt på filen. whyaccess visar var vägen kan stängas.">
+              <text class="liten" x="210" y="40">Varför kommer Erik åt filen?</text>
+              <path class="linje flod" d="M84 100 H104"/>
+              <path class="linje flod" d="M188 100 H208"/>
+              <path class="linje flod" d="M320 100 H340"/>
+              <path class="kryss" d="M192 140 l12 12 M204 140 l-12 12"/>
+              <path class="linje stoppad" d="M198 104 V136"/>
+              <text class="liten" x="198" y="178">Här stängs vägen</text>
+              <g class="n d1"><rect x="4" y="80" width="80" height="40" rx="8"/><text x="44" y="100">Erik</text></g>
+              <g class="n d2"><rect x="104" y="80" width="84" height="40" rx="8"/><text x="146" y="100">Lager</text></g>
+              <g class="n d3"><rect x="208" y="80" width="112" height="40" rx="8"/><text x="264" y="100">Alla anställda</text></g>
+              <g class="n huvud d4"><rect x="340" y="74" width="76" height="52" rx="10"/><text x="378" y="100">Filen</text></g>
+            </svg>
+      </div>
+      <div>
+        <h2 class="etikett">Varför</h2>
+        <p>Frågan ”varför kommer Erik åt den här filen?” kan ta timmar att reda ut. Han kan vara med i en grupp som är med i en annan grupp, som är med i en SharePoint-grupp. Det kan finnas en gammal delningslänk, eller en mapp som har brutit arvet. De vanliga rapporterna visar långa listor, men inte vägen.</p>
+        <p>whyaccess visar hela vägen från personen till filen i vanlig svenska, vem som lade dit varje del och när, och vilken ändring som stänger vägen.</p>
+      </div>
+    </section>
+
+    <section class="projekt-del">
+      <h2 class="etikett">Bilder</h2>
+      <div class="bilder">
+        <figure><img src="../../bilder/whyaccess-forklaring.webp" width="1360" height="1080" alt="Erik Lund kommer åt Budget.docx genom grupperna Lager och Alla anställda och en SharePoint-grupp. Under varje grupp står vem som lade dit honom och när, och längst ner vad som stänger vägen." loading="lazy" decoding="async"><figcaption>Varför kommer Erik åt Budget.docx? Vägen går genom två grupper och en SharePoint-grupp. Granskningsloggarna visar vem som lade dit honom och när, också när det var synken från lokala AD. Längst ner står vad som stänger vägen och hur många det påverkar.</figcaption></figure>
+        <figure><img src="../../bilder/whyaccess-vem.webp" width="1360" height="860" alt="Alla sex personer som kommer åt Budget.docx, med behörighet och kortaste väg." loading="lazy" decoding="async"><figcaption>Alla som kommer åt filen, med behörighet och kortaste väg. Överst syns vad som skiljer filen från biblioteket den annars hade ärvt från, och vem som delade den.</figcaption></figure>
+        <figure><img src="../../bilder/whyaccess-mapp.webp" width="1360" height="640" alt="Mappen Löner har brutit arvet. Två SharePoint-grupper är borttagna jämfört med biblioteket." loading="lazy" decoding="async"><figcaption>När arvet är brutet visar whyaccess exakt vad som är borttaget eller tillagt jämfört med stället mappen annars hade ärvt från.</figcaption></figure>
+        <figure><img src="../../bilder/whyaccess-azure.webp" width="1360" height="1000" alt="Sara Nyström kommer åt ett nyckelvalv i Azure genom en roll på en hanteringsgrupp, och kan slå på rollen Owner i PIM." loading="lazy" decoding="async"><figcaption>Samma sak i Azure: en roll på en hanteringsgrupp gäller allt under, och en roll som kan slås på i PIM visas som en villkorad väg. Den här bilden är från påhittade testdata.</figcaption></figure>
+      </div>
+      <p>Bilderna utom den sista är från en riktig testmiljö med lokala AD, Entra och SharePoint. Namnet på tenanten, domänen och mitt konto är maskerade.</p>
+    </section>
+
+    <section class="projekt-del">
+      <h2 class="etikett">Så fungerar den</h2>
+      <ol class="punkter">
+        <li><strong>Klistra in en länk.</strong> Starta programmet, logga in och klistra in länken till filen, mappen eller webbplatsen. Bara den webbplatsen läses, så svaret kommer på några sekunder.</li>
+        <li><strong>Hela vägen.</strong> Grupper i grupper, Microsoft 365-grupper, SharePoint-grupper, delningslänkar och mappar som har brutit arvet.</li>
+        <li><strong>Vem och när.</strong> Granskningsloggarna i Entra och Purview visar vem som lade någon i en grupp eller delade en fil, och när.</li>
+        <li><strong>Vad som stänger vägen.</strong> Varje ändring som stänger en väg, hur många den påverkar och om den måste göras i lokala AD i stället för i molnet.</li>
+        <li><strong>Azure.</strong> Roller på hanteringsgrupper, prenumerationer, resursgrupper och resurser, och roller som kan slås på i PIM.</li>
+        <li><strong>Bara läsning.</strong> Programmet loggar in som den som kör det, ber bara om läsbehörigheter och körs på den egna datorn. Inget skickas vidare.</li>
+      </ol>
+    </section>
+
+    <section class="projekt-del">
+      <h2 class="etikett">Byggd med</h2>
+      <ul class="chips">
+        <li>Go</li>
+        <li>Microsoft Graph</li>
+        <li>SharePoint</li>
+        <li>Entra ID</li>
+        <li>Purview</li>
+        <li>Azure RBAC och PIM</li>
+        <li>GitHub Actions</li>
+      </ul>
+    </section>
+
+    <nav class="nasta s1" aria-label="Nästa projekt">
+      <a href="../lookfirst/"><span>Nästa projekt</span><strong>LookFirst →</strong></a>
+    </nav>
+  </main>
+
+  <footer class="sidfot">
+    <span>Idris Altun</span>
+    <span>idrisaltun.com</span>
+  </footer>
+</div>
+</body>
+</html>
