@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f3f5f7">
+  <title>Privacy policy for whyaccess</title>
+  <meta name="description" content="Privacy policy for whyaccess. The program only reads, runs on your own computer and sends nothing to me.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../typsnitt/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css?v=2">
+  <link rel="alternate" hreflang="sv" href="../integritet/">
+</head>
+<body>
+<div class="sida">
+
+  <header class="topp">
+    <a class="namn" href="../../en/">Idris Altun</a>
+    <nav>
+      <a href="../../en/projects/whyaccess/">About whyaccess</a>
+      <a href="../integritet/" lang="sv">Svenska</a>
+    </nav>
+  </header>
+
+  <main class="dokument">
+<h1>Privacy policy for whyaccess</h1>
+<p>Effective from 29 November 2026 (version 0.1.3).</p>
+<p>whyaccess explains why a person can open a file, folder or site in Microsoft 365, or a resource in Azure. It is built so that what you read stays with you. This page says exactly what it reads, where it goes and what it never does.</p>
+<h2>The short answer</h2>
+<ul>
+<li>whyaccess runs on your own computer. There is no server of mine that receives anything.</li>
+<li>The program sends no statistics, no logs and no information about your organisation to me or anyone else.</li>
+<li>It only reads, with permissions your administrator approves, and never does more than the signed-in account is already allowed to do.</li>
+<li>What you read lives in the program's memory while the window is open. Close the window and it is gone.</li>
+</ul>
+<h2>How sign-in works</h2>
+<p>You sign in with Microsoft using your normal account. Microsoft gives the program an access token that is valid only for your account and only for the read permissions below. The token stays in the program's memory and is not saved to disk.</p>
+<p>The whyaccess app is registered by me, but that gives me no visibility. Sign-ins are logged in your own organisation, not with me. I cannot see who uses the program, which organisation they belong to or what is read.</p>
+<h2>What the program reads</h2>
+<ul>
+<li>Users and groups in Microsoft Entra ID, with their members.</li>
+<li>SharePoint sites, libraries, folders and files: names and permissions, and sharing links. The contents of files are never read.</li>
+<li>If you choose: role assignments in Azure and roles that can be activated in PIM.</li>
+<li>If you choose: audit logs showing who added someone to a group, shared a file or granted a role, and when.</li>
+</ul>
+<h2>The only thing that is not a pure read</h2>
+<p>With <code>collect -audit</code> the program asks Purview to start an audit log search. The search changes no files, groups or permissions, but it is saved in Purview and visible there under Audit. Without <code>-audit</code> the program only reads.</p>
+<h2>Where the information ends up</h2>
+<ul>
+<li><strong>When you just start the program</strong>, everything is in memory. Nothing is written to disk.</li>
+<li><strong>With <code>collect</code></strong> a file is saved where you choose, on your own computer. It contains names and email addresses of real people, so handle it accordingly.</li>
+<li><strong>The web page</strong> the program opens can only be reached from your own computer (127.0.0.1) and stops working when you close the program.</li>
+<li><strong>If you use your own app registration</strong>, the program saves your organisation's domain and the app's ID in a small settings file so you don't have to type them again. Nothing else is saved there.</li>
+</ul>
+<h2>Permissions and why they are needed</h2>
+<table>
+<thead><tr><th>Permission</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>User.Read, User.Read.All</td><td>Sign in and read which users exist</td></tr>
+<tr><td>Group.Read.All</td><td>Read groups and who is in them</td></tr>
+<tr><td>Sites.Read.All, AllSites.Read</td><td>Read permissions and sharing links in SharePoint, and the members of the sites' own groups</td></tr>
+<tr><td>AuditLog.Read.All</td><td>Read who added someone to a group</td></tr>
+<tr><td>AuditLogsQuery-SharePoint.Read.All</td><td>Search the audit log for who shared a file (only with <code>-audit</code>)</td></tr>
+<tr><td>Azure Service Management</td><td>Read role assignments in Azure (only with <code>-azure</code>)</td></tr>
+</tbody>
+</table>
+<h2>Removing whyaccess</h2>
+<p>Close the program and delete the file. It installs nothing and leaves nothing behind in Windows. An administrator can also remove the app from the organisation in Microsoft Entra under <strong>Enterprise applications → whyaccess → Delete</strong>. After that, nobody in the organisation can sign in with it.</p>
+<h2>The code</h2>
+<p>All the code is open on <a class="streck" href="https://github.com/Idris1980/whyaccess">GitHub</a>, so everything on this page can be checked. Every release has a signed provenance showing the file was built from that code.</p>
+<h2>Contact</h2>
+<p>Questions about whyaccess and privacy: <a class="streck" href="mailto:kontakt@idrisaltun.com">kontakt@idrisaltun.com</a></p>
+<h2>Changes</h2>
+<p>If this policy changes, the date at the top is updated. whyaccess will never start sending information anywhere without it being stated clearly here first.</p>
+  </main>
+
+  <footer class="sidfot">
+    <span>Idris Altun</span>
+    <span>idrisaltun.com</span>
+  </footer>
+</div>
+</body>
+</html>
