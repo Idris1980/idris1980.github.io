@@ -201,9 +201,8 @@ h2 {
 .s2 { --i: 1; --farg: #e4e0d7; --ljus: #66552f; }
 .s3 { --i: 2; --farg: #d5e3f4; --ljus: #1d4f94; }
 .s4 { --i: 3; --farg: #efe3c8; --ljus: #775312; }
-.s5 { --i: 4; --farg: #dde1ec; --ljus: #3b4a80; }
-.s6 { --i: 5; --farg: #d2e8e8; --ljus: #135f63; }
-.s7 { --i: 6; --farg: #e6e0ef; --ljus: #5a3d87; }
+.s5 { --i: 4; --farg: #d2e8e8; --ljus: #135f63; }
+.s6 { --i: 5; --farg: #e6e0ef; --ljus: #5a3d87; }
 
 .skiva-topp {
   display: flex;
@@ -329,9 +328,9 @@ h2 {
     .skiva article {
       animation: tryck-undan linear both;
       animation-timeline: --lager;
-      animation-range: exit-crossing calc(var(--i) / 7 * 100%) exit-crossing calc((var(--i) + 1) / 7 * 100%);
+      animation-range: exit-crossing calc(var(--i) / 6 * 100%) exit-crossing calc((var(--i) + 1) / 6 * 100%);
     }
-    .s7 article { animation: none; }
+    .s6 article { animation: none; }
   }
 }
 @keyframes tryck-undan {
@@ -487,7 +486,6 @@ h2 {
 .skiva.s4 article, .s4 .projekt-kort { view-transition-name: lager-4; }
 .skiva.s5 article, .s5 .projekt-kort { view-transition-name: lager-5; }
 .skiva.s6 article, .s6 .projekt-kort { view-transition-name: lager-6; }
-.skiva.s7 article, .s7 .projekt-kort { view-transition-name: lager-7; }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }

@@ -128,38 +128,6 @@ const text = [
   {
     sv: {
       varfor: [
-        "Det är lätt att inte märka hur mycket tid som går i sociala appar. En siffra i minuter säger inte så mycket, men en promenad eller ett kapitel i en bok gör det.",
-        "Swapp visar tiden som något man känner igen, och den gör det utan att något om dig lämnar telefonen.",
-      ],
-      hur: [
-        "<strong>Räknar tiden</strong> du har varit i sociala appar under dagen.",
-        "<strong>Översätter den</strong> till vad samma tid hade räckt till, till exempel en promenad eller ett bokkapitel.",
-        "<strong>Dagsmål</strong> för tiden i sociala appar.",
-        "<strong>En mjuk pausruta</strong> som påminner om tiden.",
-        "<strong>En widget</strong> på hemskärmen.",
-        "<strong>Ingen internetbehörighet alls.</strong> Ingenting kan lämna telefonen.",
-      ],
-      extra: '<p>Läs exakt vad appen läser och sparar i <a class="streck" href="../../swapp/integritet/">integritetspolicyn</a>.</p>',
-    },
-    en: {
-      varfor: [
-        "It's easy not to notice how much time goes into social apps. A number of minutes doesn't say much, but a walk or a chapter of a book does.",
-        "Swapp shows the time as something you recognise, and it does so without anything about you leaving the phone.",
-      ],
-      hur: [
-        "<strong>Counts the time</strong> you've spent in social apps during the day.",
-        "<strong>Translates it</strong> into what the same time could have been, like a walk or a book chapter.",
-        "<strong>Daily goals</strong> for time in social apps.",
-        "<strong>A gentle pause screen</strong> as a reminder.",
-        "<strong>A widget</strong> on the home screen.",
-        "<strong>No internet permission at all.</strong> Nothing can leave the phone.",
-      ],
-      extra: '<p>See exactly what the app reads and stores in the <a class="streck" href="../../../swapp/privacy/">privacy policy</a>.</p>',
-    },
-  },
-  {
-    sv: {
-      varfor: [
         "De flesta verktyg som gör PDF av Markdown bryter långa kommandon vid sidkanten. Kopierar man kommandot följer radbrytningen med, och terminalen kör halva kommandot.",
         "Jag behövde PDF:er där kommandona går att kopiera och klistra in utan att något går sönder, så jag byggde ett tillägg där varje kodrad går att kopiera exakt som den står.",
       ],
@@ -214,11 +182,6 @@ const bilder = [
     { fil: "bast-fore-appar.webp", b: 960, h: 600, sv: "Rapporten delar in apparna efter hur bråttom det är. Här från demoläget, med en påhittad tenant.", en: "The report groups the apps by urgency. Shown here from demo mode, with a made-up tenant." },
     { fil: "bast-fore-kopplingar.webp", b: 960, h: 700, sv: "Kopplingar i Logic Apps som hänger på en person, eller på ett konto som redan är borta.", en: "Logic Apps connections that depend on one person, or on an account that's already gone." },
   ] },
-  { telefon: true, bilder: [
-    { fil: "swapp-min-tid.webp", b: 600, h: 1175, sv: "Dagens tid mot dagsmålet, och vad den hade räckt till.", en: "Today's time against the daily goal, and what it could have been." },
-    { fil: "swapp-hellre.webp", b: 600, h: 1175, sv: "Saker man hellre vill göra, med hur lång tid de tar.", en: "Things you'd rather do, with how long they take." },
-    { fil: "swapp-paus.webp", b: 600, h: 1175, sv: "Pausrutan föreslår något annat att göra.", en: "The pause screen suggests something else to do." },
-  ] },
   { bilder: [
     { fil: "copyable-pdf-exempel.webp", b: 1190, h: 800, sv: "En PDF från tillägget. De långa kommandona är delade med ` för PowerShell och \\ för bash, och diagrammet är ritat utan internet.", en: "A PDF from the extension. The long commands are split with ` for PowerShell and \\ for bash, and the diagram is drawn offline." },
   ] },
@@ -263,6 +226,7 @@ const hamta = (html) => {
 const sv = hamta(fs.readFileSync(path.join(rot, "index.html"), "utf8"));
 const en = hamta(fs.readFileSync(path.join(rot, "en/index.html"), "utf8"));
 if (sv.length !== 6 || en.length !== 6) throw new Error(`Hittade ${sv.length} och ${en.length} projekt, väntade 6 och 6`);
+// Projekt utan text här har handskrivna sidor (whyaccess) och lämnas orörda.
 
 const sida = (k, lista, andra, i) => {
   const p = lista[i];
@@ -288,12 +252,12 @@ ${bilder[i].bilder.map((b) => `        <figure><img src="${upp}bilder/${b.fil}" 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#141413">
+  <meta name="theme-color" content="#f3f5f7">
   <title>${p.namn} – Idris Altun</title>
   <meta name="description" content="${p.rubrik}">
   <link rel="icon" href="${upp}favicon.svg" type="image/svg+xml">
   <link rel="preload" href="${upp}typsnitt/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="${upp}style.css">
+  <link rel="stylesheet" href="${upp}style.css?v=3">
   <link rel="alternate" hreflang="${k.annat}" href="${andraHref}">
   <script src="${upp}sida.js" defer></script>
 </head>
@@ -360,6 +324,7 @@ ${p.teknik.map((s) => `        <li>${s}</li>`).join("\n")}
 let antal = 0;
 for (const [k, lista, andra] of [[sprak.sv, sv, en], [sprak.en, en, sv]]) {
   lista.forEach((p, i) => {
+    if (!text[i]) return;
     const mapp = path.join(rot, k.mapp, p.id);
     fs.mkdirSync(mapp, { recursive: true });
     fs.writeFileSync(path.join(mapp, "index.html"), sida(k, lista, andra, i));

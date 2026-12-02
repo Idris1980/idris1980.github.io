@@ -35,7 +35,7 @@
     return s ? s.querySelector('h3').textContent : id;
   };
 
-  // Gör en lista med länkar till projekten, till exempel "LookFirst, Cleanroom och Swapp"
+  // Gör en lista med länkar till projekten, till exempel "LookFirst, Cleanroom och Bäst före"
   const lankLista = (ids, och) => {
     const frag = document.createDocumentFragment();
     ids.forEach((id, n) => {
